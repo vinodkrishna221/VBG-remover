@@ -14,10 +14,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Cache third_party SDKs
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: third_party
           key: third-party-win64-${{ hashFiles('tools/bootstrap_deps.ps1') }}
@@ -47,7 +47,7 @@ jobs:
         run: .\tools\package_release.ps1 -Version "dev-${{ github.run_number }}"
 
       - name: Upload CI build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: VBG-remover-win64-ci
           path: |

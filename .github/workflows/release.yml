@@ -20,7 +20,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Resolve version
         id: ver
@@ -32,7 +32,7 @@ jobs:
           echo "version=$clean" >> $env:GITHUB_OUTPUT
 
       - name: Cache third_party SDKs
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: third_party
           key: third-party-win64-${{ hashFiles('tools/bootstrap_deps.ps1') }}
