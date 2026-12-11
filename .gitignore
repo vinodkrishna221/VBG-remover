@@ -1,0 +1,64 @@
+# Build & CMake artifacts
+build/
+out/
+dist/
+release/
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.a
+*.dll
+*.exe
+*.tlog
+*.recipe
+*.lastbuildstate
+*.sln
+*.vcxproj
+*.vcxproj.*
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+
+# Downloaded SDKs & vendored dependencies (populated by tools/bootstrap_deps.ps1)
+third_party/
+
+# Large model weights & tokenizer (populated by tools/setup_models.py)
+# Keep manifest.json tracked for SHA-256 verification reference
+models/**
+!models/
+!models/sam3_fp16/
+!models/sam3_fp16/manifest.json
+
+# Runtime caches, project files, crash dumps & exported media
+.s3bg_cache/
+crash_reports/
+*.s3bg
+*.s3m
+*.dmp
+*.part
+*.mp4
+*.mkv
+*.mov
+*.webm
+*.avi
+*.zip
+*.tar.gz
+*.sha256
+
+# Python & IDE / OS junk
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vs/
+.vscode/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+desktop.ini

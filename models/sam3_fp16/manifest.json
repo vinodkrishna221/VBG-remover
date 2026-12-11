@@ -1,0 +1,56 @@
+{
+  "files": {
+    "LICENSE": {
+      "bytes": 7353,
+      "sha256": "4dea99bfaa016e21bc860d73f344236bd1e5c4977d1a9a8fd32f822b500ae1be"
+    },
+    "sam3_decoder_exemplar.onnx": {
+      "bytes": 1403518,
+      "sha256": "b91e0c7ddcae4e1b89961acb16d68a2c03ccbb860481430418ead5e9892906b3"
+    },
+    "sam3_decoder_exemplar.onnx.data": {
+      "bytes": 63904832,
+      "sha256": "016db7d61a0339be7bffb5c8b23a2a131ffa2be1ed9ab9500ba7d0d2936a8166"
+    },
+    "sam3_decoder_static.onnx": {
+      "bytes": 1393258,
+      "sha256": "d7c0862f22e3615e4ffb0a182daa71ef795fa64887b6541e2756318f012817d9"
+    },
+    "sam3_decoder_static.onnx.data": {
+      "bytes": 57482304,
+      "sha256": "17982876aaf5d612ccc9f77c4481544369322dc353a0f5fa9327329dce6a8ab3"
+    },
+    "sam3_image_encoder.onnx": {
+      "bytes": 2333881,
+      "sha256": "bee279ef567cc3b775fbf865d5017f04a8fd84bba620f4fa0ed82b26f5869fed"
+    },
+    "sam3_image_encoder.onnx.data": {
+      "bytes": 914158592,
+      "sha256": "3869886b35b01cc50883298c97fe1a8a4d8c0fbea3a32d361f6e051cb292050b"
+    },
+    "sam3_image_encoder_inst.onnx": {
+      "bytes": 16287709,
+      "sha256": "4b5f423a59b2b8eae990426b45743197e2dc41aee79562e8604b224c85853db9"
+    },
+    "sam3_inst_decoder.onnx": {
+      "bytes": 22312313,
+      "sha256": "7a110e09c9701daee30b7f508dcaa31b73622181df4c2943aaac714c64498143"
+    },
+    "sam3_language_encoder.onnx": {
+      "bytes": 1305931,
+      "sha256": "4ed1ca3165f157c83d8b8475cb0b98ab4fe408b575fab2ede05132c224c764ff"
+    },
+    "sam3_language_encoder.onnx.data": {
+      "bytes": 807589888,
+      "sha256": "aff2466995a9db221de18b197d355190eb020e70ce61730f08ac7891da0d6c52"
+    },
+    "tokenizer.json": {
+      "bytes": 2224003,
+      "sha256": "a83e0809aa4c3af7208b2df632a7a69668c6d48775b3c3fe4e1b1199d1f8b8f4"
+    },
+    "vitmatte_small.onnx": {
+      "bytes": 103885865,
+      "sha256": "bf28d2e0be2c073286e88d60ad649d7123da2749a2d99133fd1098d5887e0225"
+    }
+  }
+}

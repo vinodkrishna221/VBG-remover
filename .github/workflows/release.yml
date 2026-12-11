@@ -1,0 +1,77 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release-win64:
+    name: Build & Publish Windows x64 Release
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve version
+        id: ver
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event.inputs.tag }}") { "${{ github.event.inputs.tag }}" } else { "${{ github.ref_name }}" }
+          $clean = $tag -replace '^v', ''
+          echo "tag=$tag" >> $env:GITHUB_OUTPUT
+          echo "version=$clean" >> $env:GITHUB_OUTPUT
+
+      - name: Cache third_party SDKs
+        uses: actions/cache@v4
+        with:
+          path: third_party
+          key: third-party-win64-${{ hashFiles('tools/bootstrap_deps.ps1') }}
+
+      - name: Bootstrap third_party dependencies
+        shell: pwsh
+        run: .\tools\bootstrap_deps.ps1
+
+      - name: Configure & build Release
+        shell: pwsh
+        run: |
+          cmake -B build -G "Visual Studio 17 2022" -A x64
+          cmake --build build --config Release --parallel
+
+      - name: Add FFmpeg bin to PATH & run CTest
+        shell: pwsh
+        run: |
+          echo "$PWD\third_party\ffmpeg\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          $env:PATH = "$PWD\third_party\ffmpeg\bin;$env:PATH"
+          ctest --test-dir build -C Release --output-on-failure
+
+      - name: Package Release Archives
+        shell: pwsh
+        run: .\tools\package_release.ps1 -Version "${{ steps.ver.outputs.version }}"
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.ver.outputs.tag }}"
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "Release $tag already exists; skipping auto-create to preserve release notes."
+          } else {
+            gh release create $tag `
+              "dist\VBG-remover-v${{ steps.ver.outputs.version }}-win64-portable.zip" `
+              "dist\VBG-remover-v${{ steps.ver.outputs.version }}-win64-symbols.zip" `
+              "dist\SHA256SUMS.txt" `
+              --title "VBG-remover $tag (SAM3 BG Studio)" `
+              --generate-notes
+          }
