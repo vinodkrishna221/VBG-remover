@@ -14,8 +14,8 @@ Thank you for contributing! Please review the architectural and design specifica
 # 1. Bootstrap third-party C SDKs (FFmpeg, SDL3, ONNX Runtime DirectML, Nuklear, cJSON, LZ4)
 .\tools\bootstrap_deps.ps1
 
-# 2. Configure & build Release
-cmake -B build -G "Visual Studio 17 2022" -A x64
+# 2. Configure & build Release (auto-detects Visual Studio 2022/2026)
+cmake -B build -A x64
 cmake --build build --config Release
 
 # 3. Run unit & integration tests (ensure third_party\ffmpeg\bin is in PATH for full video export test)

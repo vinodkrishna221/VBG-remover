@@ -108,8 +108,8 @@ cd VBG-remover
 # 1. Download & unpack third_party SDKs (FFmpeg, SDL3, ONNX Runtime DirectML, DirectML, Nuklear, cJSON, LZ4)
 .\tools\bootstrap_deps.ps1
 
-# 2. Configure & compile Release build
-cmake -B build -G "Visual Studio 17 2022" -A x64
+# 2. Configure & compile Release build (auto-detects Visual Studio 2022/2026)
+cmake -B build -A x64
 cmake --build build --config Release --parallel
 
 # 3. Run unit & video pipeline tests
